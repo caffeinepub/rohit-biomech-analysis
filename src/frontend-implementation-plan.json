@@ -1,0 +1,197 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cricket Biomechanics Analysis App - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create splash screen displaying 'Created by ROHIT YADAV' with sleek, professional, dark-themed design",
+      "acceptanceCriteria": [
+        "Splash screen appears immediately on app load",
+        "Text 'Created by ROHIT YADAV' is clearly visible",
+        "Design uses dark theme with professional styling",
+        "Splash screen transitions to main app after appropriate duration"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SplashScreen.tsx",
+          "operation": "create",
+          "description": "Create splash screen component with dark theme, professional styling, and 'Created by ROHIT YADAV' text. Display generated splash background image from frontend/public/assets/generated/splash-bg.dim_1920x1080.png. Include fade-in animation and auto-transition after 3 seconds."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SplashScreen component to show on initial app load, then transition to main application. Add state management for splash visibility and ensure routing is initialized after splash completes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement video upload and recording functionality for cricket video analysis",
+      "acceptanceCriteria": [
+        "User can upload video files from their device",
+        "User can record new videos directly in the app",
+        "Uploaded/recorded videos are stored and accessible for processing",
+        "UI provides clear feedback during upload/recording process"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoUpload.tsx",
+          "operation": "create",
+          "description": "Create video upload component with file input accepting video formats (mp4, mov, avi). Display cricket ball icon from frontend/public/assets/generated/cricket-ball-icon.dim_128x128.png. Use the blob-storage component to handle video upload with ExternalBlob.fromBytes() and withUploadProgress() for progress tracking. Verify the component's usage instructions before implementing. Show upload progress bar and validation for file size/format."
+        },
+        {
+          "path": "frontend/src/components/VideoRecorder.tsx",
+          "operation": "create",
+          "description": "Create video recording component using the camera component's useCamera hook to capture video. Verify the component's usage instructions before implementing. Include camera preview with explicit dimensions (aspect ratio wrapper), start/stop recording controls, recording duration timer, and camera switch functionality (disabled on desktop). Convert recorded video to blob and upload using blob-storage component. Display clear error messages for camera permission issues."
+        },
+        {
+          "path": "frontend/src/pages/UploadPage.tsx",
+          "operation": "create",
+          "description": "Create upload page that contains both VideoUpload and VideoRecorder components with tab/toggle interface. Display dark-themed professional UI with options to choose between upload and record modes. Handle video submission and navigation to analysis page after successful upload."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /upload path to UploadPage component. Include navigation link in main app layout or navigation menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Data Dashboard displaying all analysis metrics with color-coded indicators (Green for good, Red for faults)",
+      "acceptanceCriteria": [
+        "Dashboard displays all bowling metrics (release point, high point, speed)",
+        "Dashboard shows all batting metrics (head stability, bat speed, bat path, stance)",
+        "Each metric is color-coded: green for good technique, red for faults",
+        "Dashboard layout is clean and easy to interpret",
+        "Metrics update based on selected video analysis"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MetricCard.tsx",
+          "operation": "create",
+          "description": "Create reusable metric card component that displays metric name, value, and color-coded indicator (green for good technique, red for faults). Apply dark theme styling with professional sports aesthetic. Accept metric data as props including name, value, status, and optional icon."
+        },
+        {
+          "path": "frontend/src/components/BowlingMetrics.tsx",
+          "operation": "create",
+          "description": "Create bowling metrics display component showing release point height/angle, high point, average speed, and highest speed using MetricCard components. Display bowling silhouette from frontend/public/assets/generated/bowling-silhouette.dim_512x512.png and speed gauge from frontend/public/assets/generated/speed-gauge.dim_256x256.png. Arrange metrics in grid layout with dark theme."
+        },
+        {
+          "path": "frontend/src/components/BattingMetrics.tsx",
+          "operation": "create",
+          "description": "Create batting metrics display component showing head stability, bat speed, bat path arc, and front foot stance using MetricCard components. Display batting silhouette from frontend/public/assets/generated/batting-silhouette.dim_512x512.png. Arrange metrics in grid layout with dark theme and visual indicators for technique quality."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create dashboard page that fetches video analysis data using backend.getVideoAnalysis() and displays BowlingMetrics and BattingMetrics components. Include video selection dropdown if multiple analyses exist. Apply consistent dark theme and professional layout. Handle loading states and errors gracefully."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /dashboard/:id path to DashboardPage component. Include navigation to dashboard from upload success state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build custom video player with slow-motion scrubber for frame-by-frame analysis",
+      "acceptanceCriteria": [
+        "Video player includes standard controls (play, pause, seek)",
+        "Scrubber allows precise frame-by-frame navigation",
+        "Slow-motion playback is available at multiple speeds",
+        "Skeletal overlay is visible on video during playback",
+        "Key analysis points (release, high point, etc.) are marked on timeline"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoPlayer.tsx",
+          "operation": "create",
+          "description": "Create custom video player component with play/pause controls, seek bar, and playback speed selector (0.25x, 0.5x, 1x, 2x). Use HTML5 video element with ExternalBlob.getDirectURL() for video source to leverage streaming and caching. Include frame-by-frame navigation buttons (previous/next frame) and timeline markers for key analysis points. Apply dark theme styling."
+        },
+        {
+          "path": "frontend/src/components/VideoScrubber.tsx",
+          "operation": "create",
+          "description": "Create precision video scrubber component with draggable playhead, frame-accurate positioning, and visual markers for key frames (release point, high point). Display current frame number and timestamp. Connect to VideoPlayer for synchronized control. Style with dark theme and smooth animations."
+        },
+        {
+          "path": "frontend/src/components/SkeletalOverlay.tsx",
+          "operation": "create",
+          "description": "Create skeletal overlay component that renders 33-point pose keypoints over video frames using canvas or SVG. Accept skeletal data array and current frame index as props. Draw connecting lines between keypoints to visualize body structure. Include toggle to show/hide overlay."
+        },
+        {
+          "path": "frontend/src/pages/AnalysisPage.tsx",
+          "operation": "create",
+          "description": "Create analysis page combining VideoPlayer, VideoScrubber, and SkeletalOverlay components in split-screen layout. Fetch video and analysis data using backend.getVideoAnalysis(). Display metrics sidebar and export button. Apply dark theme with professional sports analytics aesthetic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /analysis/:id path to AnalysisPage component. Include navigation from dashboard to detailed analysis view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Export Analysis as PDF Report feature generating downloadable summary",
+      "acceptanceCriteria": [
+        "User can trigger PDF export from dashboard",
+        "PDF includes all calculated metrics with color coding",
+        "Report contains video thumbnails showing key frames",
+        "PDF is professionally formatted and readable",
+        "Export completes successfully and file downloads"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ExportButton.tsx",
+          "operation": "create",
+          "description": "Create export button component that triggers PDF generation. Include loading state during export and success/error feedback. Style with dark theme to match application design."
+        },
+        {
+          "path": "frontend/src/utils/pdfGenerator.ts",
+          "operation": "create",
+          "description": "Create PDF generation utility using a PDF library (e.g., jsPDF or pdfmake). Generate report with analysis metrics, color-coded indicators (green/red), video thumbnails from key frames, and professional formatting. Include 'Created by ROHIT YADAV' attribution and dark-themed branding. Return blob for download."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add ExportButton component to dashboard with click handler that calls pdfGenerator utility with current analysis data. Trigger file download on completion."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Apply consistent dark-themed, sleek, professional UI design across entire application",
+      "acceptanceCriteria": [
+        "All screens use dark color palette",
+        "Design maintains professional sports analytics aesthetic",
+        "Typography and spacing create clean, readable layouts",
+        "UI elements are visually consistent throughout the app"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with dark theme color palette (dark backgrounds, light text), professional sports analytics aesthetic, consistent typography scale, and spacing variables. Set base colors for good technique (green shades) and faults (red shades). Apply smooth transitions for interactive elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom dark theme colors (background, surface, primary, success green, error red), typography scales for headings and body text, and spacing utilities for consistent layout. Define color tokens for metric status indicators."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with dark-themed header, navigation menu, and content area. Include app branding and consistent spacing. Wrap all pages with this layout component for unified appearance."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent dark theme and navigation across all pages. Apply dark background to root app container."
+        }
+      ]
+    }
+  ]
+}

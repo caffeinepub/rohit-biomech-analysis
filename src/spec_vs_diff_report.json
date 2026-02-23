@@ -1,0 +1,121 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-23T06:31:25.534Z",
+  "summary": "The implementation covers most frontend requirements (splash screen, video upload/recording, dashboard, video player, PDF export, dark theme) with appropriate UI components. However, critical backend requirements are missing: no evidence of 33-point skeletal tracking implementation, no bowling/batting analysis engines, and no actual pose estimation or biomechanical calculations. The backend only provides basic video storage scaffolding without the core AI analysis functionality.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Integrate 33-point skeletal tracking system for pose estimation in cricket videos to analyze human movement",
+      "reason": "No implementation of MediaPipe or any pose estimation library found. Backend lacks skeletal tracking logic, keypoint detection, or pose data extraction.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Build Bowling Engine that calculates Release Point height and angle from skeletal tracking data",
+      "reason": "BowlingFormAnalysis type is empty in backend. No calculation logic for release point height or angle detection.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Implement detection of High Point during the bowling leap in the Bowling Engine",
+      "reason": "No high point detection algorithm or frame identification logic present in backend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Create Speed Radar algorithm that calculates Average Speed and Highest Speed of delivery based on video frame rates",
+      "reason": "No ball tracking or speed calculation algorithms found. Backend lacks frame-rate-based velocity computation.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Build Batting Engine that analyzes Head Stability during shot execution using skeletal tracking data",
+      "reason": "BattingFormAnalysis type is empty. No head position tracking or stability score calculation implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Implement tracking of Bat Speed and Bat Path (Arc) in the Batting Engine",
+      "reason": "No bat tracking, speed calculation, or trajectory visualization logic found in backend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Add detection of Front Foot Stance and weight transfer analysis to the Batting Engine",
+      "reason": "No foot position detection or weight distribution analysis implemented in backend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Implement video recording functionality that allows recording new videos directly in the app",
+      "reason": "VideoRecorder component content is truncated. Cannot verify if recording completes successfully with proper error handling and storage integration.",
+      "evidence": [
+        "frontend/src/components/VideoRecorder.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Mock metrics displayed in BowlingMetrics and BattingMetrics components",
+      "reason": "Components show hardcoded fallback values (e.g., headStability=85, batSpeed=92) when metrics are missing. This creates the appearance of analysis results without actual backend computation.",
+      "evidence": [
+        "frontend/src/components/BowlingMetrics.tsx",
+        "frontend/src/components/BattingMetrics.tsx"
+      ]
+    },
+    {
+      "description": "Color-coded status indicators based on arbitrary thresholds",
+      "reason": "getStatus functions use hardcoded thresholds to determine good vs poor technique, but these thresholds are not derived from actual biomechanical analysis or specified requirements.",
+      "evidence": [
+        "frontend/src/components/BowlingMetrics.tsx",
+        "frontend/src/components/BattingMetrics.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.92,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BattingMetrics.tsx",
+    "frontend/src/components/BowlingMetrics.tsx",
+    "frontend/src/components/ExportButton.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/MetricCard.tsx",
+    "frontend/src/components/SkeletalOverlay.tsx",
+    "frontend/src/components/SplashScreen.tsx",
+    "frontend/src/components/VideoPlayer.tsx",
+    "frontend/src/components/VideoRecorder.tsx",
+    "frontend/src/components/VideoUpload.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AnalysisPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/UploadPage.tsx",
+    "frontend/src/utils/pdfGenerator.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

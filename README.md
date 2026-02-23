@@ -1,2 +1,3 @@
-# rohit-biomech-analysis
-Exported from Caffeine project: ROHIT BIOMECH ANALYSIS
+## ROHIT BIOMECH ANALYSIS
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

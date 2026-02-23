@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, splash screen state management, and route definitions for home, upload, dashboard, and analysis pages.",
+  "frontend/src/components/SplashScreen.tsx": "Splash screen component displaying \"ROHIT BIOMECH ANALYSIS\" title and \"Created by ROHIT YADAV\" with fade-in animation and background image.",
+  "frontend/src/components/Layout.tsx": "Main layout component with header navigation, footer with attribution, and outlet for page content with consistent dark theme styling.",
+  "frontend/src/pages/HomePage.tsx": "Landing page showcasing app features, how-it-works section, and call-to-action buttons for starting analysis or viewing dashboard.",
+  "frontend/src/pages/UploadPage.tsx": "Upload page with tabbed interface for video upload and recording options using VideoUpload and VideoRecorder components.",
+  "frontend/src/components/VideoUpload.tsx": "Video file upload component with drag-and-drop interface, file validation, progress tracking using ExternalBlob, and navigation to dashboard on success.",
+  "frontend/src/components/VideoRecorder.tsx": "Video recording component using useCamera hook with camera preview, recording controls, duration timer, and upload functionality.",
+  "frontend/src/pages/DashboardPage.tsx": "Dashboard page displaying latest video analysis with bowling and batting metrics, export button, and list of previous analyses.",
+  "frontend/src/components/MetricCard.tsx": "Reusable metric card component displaying metric name, value, unit, and color-coded status indicator (green for good, red for poor).",
+  "frontend/src/components/BowlingMetrics.tsx": "Bowling analysis metrics display showing release height/angle, high point, average speed, and max speed with color-coded status indicators.",
+  "frontend/src/components/BattingMetrics.tsx": "Batting analysis metrics display showing head stability, bat speed, bat path score, and foot stance with color-coded status indicators.",
+  "frontend/src/components/ExportButton.tsx": "Export button component that triggers PDF generation and download with loading state and toast notifications.",
+  "frontend/src/pages/AnalysisPage.tsx": "Detailed analysis page with video player, skeletal overlay, bowling/batting metrics, and export functionality for specific video analysis.",
+  "frontend/src/components/VideoPlayer.tsx": "Custom video player with play/pause controls, seek bar, frame-by-frame navigation, and playback speed controls using ExternalBlob direct URL.",
+  "frontend/src/components/SkeletalOverlay.tsx": "Informational component describing 33-point skeletal tracking overlay functionality for biomechanical analysis.",
+  "frontend/src/utils/pdfGenerator.ts": "PDF generation utility that creates HTML-based analysis report with color-coded metrics, bowling/batting data, and professional dark-themed formatting.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all video analyses, individual analysis by ID, and uploading videos with automatic cache invalidation.",
+  "frontend/src/index.css": "Global styles with dark theme OKLCH color system, professional sports analytics aesthetic with purple/blue gradient accent colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended dark theme colors, custom fonts (Inter, JetBrains Mono), and professional sports analytics design tokens.",
+  "frontend/src/main.tsx": "Application entry point with QueryClient, InternetIdentityProvider, and Toaster setup for the React app."
+}
